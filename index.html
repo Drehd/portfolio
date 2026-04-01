@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmilingDread</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #181818;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.18);
+      --text: #e8e8e8;
+      --muted: #777;
+      --accent: #7c6af7;
+      --accent2: #a78bfa;
+      --tag-bg: rgba(124,106,247,0.12);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10,10,10,0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface2); }
+    .nav-source {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      text-decoration: none;
+      margin-left: 8px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .nav-source:hover { border-color: var(--border-hover); color: var(--text); }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 72px 0 56px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .wave { display: inline-block; animation: wave 2s ease-in-out infinite; transform-origin: 70% 70%; }
+
+    @keyframes wave {
+      0%,100% { transform: rotate(0deg); }
+      20% { transform: rotate(20deg); }
+      40% { transform: rotate(-8deg); }
+      60% { transform: rotate(14deg); }
+      80% { transform: rotate(-4deg); }
+    }
+
+    /* ── SECTION HEADING ── */
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+      padding-top: 56px;
+    }
+
+    /* ── ABOUT CARDS ── */
+    .about-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: border-color 0.2s;
+    }
+    .about-card:hover { border-color: var(--border-hover); }
+    .about-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent2);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: 'DM Mono', monospace;
+    }
+    .about-card p {
+      color: #aaa;
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+
+    /* ── TECH TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--accent2);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: 'DM Mono', monospace;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(124,106,247,0.2);
+    }
+
+    /* ── EXPERIENCE & PROJECT CARDS ── */
+    .exp-list {
+      display: grid;
+      gap: 14px;
+    }
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 0 18px;
+      transition: border-color 0.2s;
+    }
+    .exp-card:hover { border-color: var(--border-hover); }
+    .exp-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .exp-icon-placeholder {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .exp-body {}
+    .exp-role {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+    .exp-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-family: 'DM Mono', monospace;
+    }
+    .exp-desc {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .exp-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: all 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--border-hover); color: var(--text); background: var(--surface2); }
+    .btn-ghost {
+      color: var(--muted);
+      background: transparent;
+    }
+    .btn-ghost:hover { color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 80px;
+    }
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.45s ease both; }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    @media (max-width: 540px) {
+      .exp-card { grid-template-columns: 1fr; }
+      .exp-icon, .exp-icon-placeholder { display: none; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#">
+        <img src="https://cdn.discordapp.com/icons/1395917765419733054/042bd44d6d8d5a64b75719b80550f18d.png" alt="Aiden" onerror="this.style.display='none'" />
+        SmilingDread
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="https://github.com/Drehd/portfolio" target="_blank" class="nav-source">Source ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Hey, I'm Dread<span class="wave">👋</span></h1>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title fade-up">About Me</h2>
+      <div class="about-grid">
+
+        <div class="about-card fade-up delay-1">
+          <h3>Overall</h3>
+          <p>
+            Since the age of 13, I've been building websites and developing projects across a wide range of platforms. I enjoy bringing ideas to life and take the most satisfaction in creating things that people truly find useful and meaningful.
+          </p>
+        </div>
+
+        <div class="about-card fade-up delay-2">
+          <h3>Frontend</h3>
+          <p>I have several years of experience with frontend development, and I have used a variety of different frameworks and libraries.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">NextJS</span>
+            <span class="tag">TailwindCSS</span>
+            <span class="tag">Electron</span>
+            <span class="tag">Pug</span>
+            <span class="tag">C/C++</span>
+          </div>
+        </div>
+
+        <div class="about-card fade-up delay-3">
+          <h3>Backend</h3>
+          <p>I have several years of experience with backend development, and I have used a variety of different frameworks and runtimes.</p>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">JaveScript</span>
+            <span class="tag">NodeJS</span>
+            <span class="tag">DotNET</span>
+            <span class="tag">Apache2</span>
+            <span class="tag">MariaDB</span>
+          </div>
+        </div>
+
+        <div class="about-card fade-up">
+          <h3>Other Technologies</h3>
+          <p>When it comes to the development process, I use a wide variety of tools, services, and tech.</p>
+          <div class="tags">
+            <span class="tag">Unity 3D</span>
+            <span class="tag">Hetzner</span>
+            <span class="tag">Github</span>
+            <span class="tag">Cloudflare</span>
+            <span class="tag">Blender</span>
+            <span class="tag">Linux</span>
+            <span class="tag">NPM</span>
+            <span class="tag">Unreal Engine</span>
+            <span class="tag">Visual Studio</span>
+            <span class="tag">IDA</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2 class="section-title fade-up">Experience</h2>
+      <div class="exp-list">
+
+        <div class="exp-card fade-up delay-1">
+          <img class="exp-icon"
+            src="https://cdn.discordapp.com/icons/1168019933955887144/6537f15bd11efae1341bdd970e8258d3.png"
+            alt="NiNJA Revived"
+            onerror="this.outerHTML='<div class=exp-icon-placeholder>⚡</div>'" />
+          <div class="exp-body">
+            <div class="exp-role">Founder / Head Developer</div>
+            <div class="exp-meta">NiNJA Revived · December 2023 – Present</div>
+            <div class="exp-desc">
+              Xbox Live stealth service for modified Xbox 360 consoles.
+            </div>
+            <div class="exp-links">
+              <a href="https://xbninja.com" target="_blank" class="btn btn-outline">Visit Website ↗</a>
+              <button class="btn btn-ghost" onclick="toggleMore(this)">View More ↓</button>
+            </div>
+            <div class="more-content" style="display:none; margin-top:12px; font-size:14px; color:#aaa; line-height:1.7;">
+              Recreaction of the original NiNJA stealth service, introducing new and exciting features while keeping it as close as possible to its original formula.
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card fade-up delay-2">
+          <img class="exp-icon"
+            src="https://cdn.discordapp.com/icons/1225971567389966406/63b8f99dac44d80c51ad2e72607303dc.png"
+            alt="OGX Bio"
+            onerror="this.outerHTML='<div class=exp-icon-placeholder>🔗</div>'" />
+          <div class="exp-body">
+            <div class="exp-role">Owner / Head Developer</div>
+            <div class="exp-meta">OGX.BIO · July 2024 – Present</div>
+            <div class="exp-desc">
+              Link-in-bio and file hosting platform.
+            </div>
+            <div class="exp-links">
+              <a href="https://ogx.bio" target="_blank" class="btn btn-outline">Visit Website ↗</a>
+              <button class="btn btn-ghost" onclick="toggleMore(this)">View More ↓</button>
+            </div>
+            <div class="more-content" style="display:none; margin-top:12px; font-size:14px; color:#aaa; line-height:1.7;">
+              A project created out of boredom and the lack of any free alternatives with features most platforms charge for.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OTHER PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title fade-up">Other Projects</h2>
+      <div class="exp-list">
+
+        <div class="exp-card fade-up delay-1">
+          <img class="exp-icon"
+            src="https://cdn.discordapp.com/icons/1477032761989660722/086f47921851ced61786268b5cd04319.png"
+            alt="CaseDrop"
+            onerror="this.outerHTML='<div class=exp-icon-placeholder>🎁</div>'" />
+          <div class="exp-body">
+            <div class="exp-role">CaseDrop</div>
+            <div class="exp-desc">
+              Provably fair case opening, unbox rare items and win money. Every roll, verifiable.
+            </div>
+            <div class="exp-links">
+              <a href="https://casedrop.us" target="_blank" class="btn btn-outline">Visit Website ↗</a>
+              <button class="btn btn-ghost" onclick="toggleMore(this)">View More ↓</button>
+            </div>
+            <div class="more-content" style="display:none; margin-top:12px; font-size:14px; color:#aaa; line-height:1.7;">
+              CaseDrop is a virtual case-opening platform for entertainment purposes.
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card fade-up delay-2">
+          <img class="exp-icon"
+            src="https://cdn.discordapp.com/icons/1395917765419733054/042bd44d6d8d5a64b75719b80550f18d.png"
+            alt="SmilingDread"
+            onerror="this.outerHTML='<div class=exp-icon-placeholder>🌟</div>'" />
+          <div class="exp-body">
+            <div class="exp-role">SmilingDread</div>
+            <div class="exp-desc">
+              Developing indie games from time to time with Unity 3D or Unreal Engine.
+            </div>
+            <div class="exp-links">
+              <a href="https://smilingdead.itch.io/" target="_blank" class="btn btn-outline">Visit Website ↗</a>
+              <button class="btn btn-ghost" onclick="toggleMore(this)">View More ↓</button>
+            </div>
+            <div class="more-content" style="display:none; margin-top:12px; font-size:14px; color:#aaa; line-height:1.7;">
+              Sharing games I'm currently working on a itch.io exclusively for the time being.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span>Dread — Made with ❤ by me</span>
+      <span>Last updated: April 1st, 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle "View More" sections
+    function toggleMore(btn) {
+      const card = btn.closest('.exp-card');
+      const more = card.querySelector('.more-content');
+      const open = more.style.display === 'block';
+      more.style.display = open ? 'none' : 'block';
+      btn.textContent = open ? 'View More ↓' : 'View Less ↑';
+    }
+
+    // Intersection observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.animationPlayState = 'running';
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
